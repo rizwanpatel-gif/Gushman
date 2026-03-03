@@ -1,0 +1,85 @@
+/* ── Carousel wrapper ───────────────────────────────────────── */
+.applications { padding: 80px 0; background: var(--white); position: relative; }
+.applications .container { margin-bottom: 32px; }
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.carousel-track-outer {
+  overflow: hidden;
+  flex: 1;
+  cursor: grab;
+}
+.carousel-track-outer:active { cursor: grabbing; }
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+  padding: 12px 24px;
+}
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.carousel-card {
+  flex: 0 0 calc(25% - 15px);
+  min-width: 260px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.carousel-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.carousel-card img   { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.carousel-card:hover img { transform: scale(1.05); }
+
+.carousel-card__overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 24px 20px 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 70%, transparent 100%);
+  color: var(--white);
+}
+.carousel-card__overlay h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.carousel-card__overlay p  { font-size: 13px; opacity: 0.85; line-height: 1.5; }
+
+/* ── Arrow buttons ──────────────────────────────────────────── */
+.carousel-arrow {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+  z-index: 10;
+  margin: 0 8px;
+}
+.carousel-arrow:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+/* ── Zoom preview ───────────────────────────────────────────── */
+.zoom-preview {
+  position: fixed;
+  width: 320px; height: 220px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 500;
+  border: 3px solid var(--white);
+}
+.zoom-preview.visible { opacity: 1; transform: scale(1); }
+.zoom-preview img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scale(1.5);
+  transform-origin: center center;
+}

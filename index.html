@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangalam HDPE Pipes & Coils</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Contact modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="modalTitle">Request a call back</h3>
+        <button class="modal__close" id="modalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal__body">
+        <input type="text"  class="modal__input" placeholder="Full Name" />
+        <input type="text"  class="modal__input" placeholder="Company Name" />
+        <input type="email" class="modal__input" placeholder="Email Address" />
+        <div class="modal__phone">
+          <div class="phone-prefix">+91 <span>&#9660;</span></div>
+          <input type="tel" class="modal__input modal__input--phone" placeholder="7003026616" />
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--navy btn--full" onclick="closeModal()">Submit Form</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catalogue modal -->
+  <div class="modal-overlay" id="catalogueOverlay" role="dialog" aria-modal="true" aria-labelledby="catalogueTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="catalogueTitle">Let us email the entire catalogue to you</h3>
+        <button class="modal__close" onclick="closeCatalogueModal()" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal__body">
+        <div class="modal__field-group">
+          <label class="modal__label">Your Email <span class="modal__required">*</span></label>
+          <input type="email" class="modal__input" placeholder="example@gmail.com" />
+        </div>
+        <div class="modal__field-group">
+          <label class="modal__label">Your Contact <span class="modal__optional">(Optional)</span></label>
+          <input type="tel" class="modal__input" placeholder="+91-0000000000" />
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--navy-light" onclick="closeCatalogueModal()">Download Brochure</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky bar -->
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-bar__inner container">
+      <div class="sticky-bar__left">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=60&h=60&fit=crop" alt="HDPE Pipe" class="sticky-bar__thumb" />
+        <div class="sticky-bar__info">
+          <span class="sticky-bar__title">Premium HDPE Pipes &amp; Coils for Modern Infrastructure</span>
+          <span class="sticky-bar__price">&#8377;4,80,000 &#8211; 7,90,000</span>
+        </div>
+      </div>
+      <button class="btn btn--navy" onclick="openModal()">Get Custom Quote</button>
+    </div>
+  </div>
+
+  <nav class="main-nav" id="mainNav">
+    <div class="main-nav__inner container">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo__icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#8B1A1A" stroke-width="2"/><circle cx="14" cy="14" r="7" fill="#8B1A1A"/></svg>
+        </div>
+        <div class="nav-logo__text">
+          <span class="logo-brand">MangaLam</span>
+          <span class="logo-sub">HDPE <span class="logo-divider">|</span> PIPES</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About Us</a></li>
+        <li class="nav-dropdown">
+          <a href="#products">Products <span class="dropdown-arrow">&#9660;</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">HDPE Pipes</a></li>
+            <li><a href="#">HDPE Coils</a></li>
+            <li><a href="#">Fittings</a></li>
+          </ul>
+        </li>
+      </ul>
+      <button class="btn btn--navy" onclick="openModal()">Contact Us</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About Us</a>
+      <a href="#products">Products</a>
+      <button class="btn btn--navy" onclick="openModal()">Contact Us</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="hero" id="hero">
+      <div class="hero__inner container">
+        <div class="hero__gallery">
+          <div class="hero__main-image">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&h=500&fit=crop" alt="HDPE Pipe manufacturing" id="heroMainImg" />
+            <div class="hero__img-nav">
+              <button class="img-nav-btn" id="heroPrev" aria-label="Previous image">&#8592;</button>
+              <button class="img-nav-btn" id="heroNext" aria-label="Next image">&#8594;</button>
+            </div>
+          </div>
+          <div class="hero__thumbnails">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=120&h=80&fit=crop" alt="Thumb 1" class="hero__thumb active" data-src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&h=500&fit=crop" />
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=120&h=80&fit=crop" alt="Thumb 2" class="hero__thumb" data-src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&h=500&fit=crop" />
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=120&h=80&fit=crop" alt="Thumb 3" class="hero__thumb" data-src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=700&h=500&fit=crop" />
+            <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=120&h=80&fit=crop" alt="Thumb 4" class="hero__thumb" data-src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=700&h=500&fit=crop" />
+          </div>
+        </div>
+        <div class="hero__info">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span>Home</span> <span class="bc-sep">/</span>
+            <span>Products</span> <span class="bc-sep">/</span>
+            <span class="bc-current">HDPE Pipes &amp; Coils</span>
+          </nav>
+          <h1 class="hero__title">Premium HDPE Pipes &amp; Coils for Modern Infrastructure</h1>
+          <ul class="hero__features">
+            <li><span class="feat-check">&#10003;</span> High-density polyethylene construction</li>
+            <li><span class="feat-check">&#10003;</span> Pressure rating up to 16 bar</li>
+            <li><span class="feat-check">&#10003;</span> DN 20mm to DN 630mm diameter range</li>
+            <li><span class="feat-check">&#10003;</span> ISO 4427 &amp; IS 4984 certified</li>
+            <li><span class="feat-check">&#10003;</span> 50+ year design life</li>
+          </ul>
+          <div class="hero__price">
+            <span class="price-label">Price Range</span>
+            <span class="price-value">&#8377;4,80,000 &#8211; &#8377;7,90,000</span>
+          </div>
+          <div class="hero__cta">
+            <button class="btn btn--navy btn--lg" onclick="openModal()">Get Custom Quote</button>
+            <a href="#specs" class="btn btn--outline btn--lg">View Technical Specs</a>
+          </div>
+          <a href="#products" class="hero__secondary-link">Or, Get Solutions HDPE Coil Manufacturer &#8594;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-section" aria-label="Brand partners">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>EUROPLEX</span><span>EUROPLEX</span><span>EUROPLEX</span><span>EUROPLEX</span>
+          <span>EUROPLEX</span><span>EUROPLEX</span><span>EUROPLEX</span><span>EUROPLEX</span>
+          <span>EUROPLEX</span><span>EUROPLEX</span><span>EUROPLEX</span><span>EUROPLEX</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs" id="specs">
+      <div class="container">
+        <h2 class="specs__title">Technical Specifications at a Glance</h2>
+        <p class="specs__sub">Engineered to meet the most demanding infrastructure and industrial piping solutions.</p>
+        <div class="specs__table-wrap">
+          <table class="specs__table">
+            <tbody>
+              <tr><td class="spec-key">Pipe Type</td><td class="spec-val">HDPE SDR11 / SDR17 / SDR26</td></tr>
+              <tr><td class="spec-key">Dimensions</td><td class="spec-val">DN 20mm to DN 630mm (OD range: 25mm&#8211;710mm)</td></tr>
+              <tr><td class="spec-key">Pressure Rating</td><td class="spec-val">PN6, PN10, PN12.5, PN16 (bar)</td></tr>
+              <tr><td class="spec-key">Working Pressure</td><td class="spec-val">Up to 16 bar at 20&#176;C</td></tr>
+              <tr><td class="spec-key">Operating Temperature</td><td class="spec-val">-40&#176;C to +60&#176;C continuous</td></tr>
+              <tr><td class="spec-key">Pipe Stiffness</td><td class="spec-val">Minimum 4 kN/m&#178; (SN4) to 8 kN/m&#178; (SN8)</td></tr>
+              <tr><td class="spec-key">End Types</td><td class="spec-val">Plain End, Butt Fusion, Electrofusion, Flange</td></tr>
+              <tr><td class="spec-key">Certification</td><td class="spec-val">ISO 4427, IS 4984, BIS, WRAS approved</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn--navy-outline specs__download" onclick="openCatalogueModal()">&#8595; Download full spec sheet</button>
+      </div>
+    </section>
+
+    <section class="features" id="about">
+      <div class="container">
+        <h2 class="section-title">Built to Last. Engineered to Perform.</h2>
+        <p class="section-sub">From deep underground to high-altitude installations, our HDPE pipes are built for the most demanding piping systems.</p>
+        <div class="features__grid">
+          <div class="feature-card"><div class="feature-card__icon">&#127777;&#65039;</div><h3>Tested Thermal Tolerance</h3><p>Maintains structural integrity across -40&#176;C to +60&#176;C, ideal for extreme climate conditions from arctic to desert installations.</p></div>
+          <div class="feature-card"><div class="feature-card__icon">&#128295;</div><h3>Exceptional Flexibility &amp; Durability</h3><p>High flexibility allows coiled delivery and trenchless installation. Impact-resistant design withstands soil movement and seismic activity.</p></div>
+          <div class="feature-card"><div class="feature-card__icon">&#128167;</div><h3>Leak-Free Future-Proofing</h3><p>Butt-fusion and electrofusion joints create a monolithic, leak-free pipeline. Zero joint failures mean zero water loss across the lifecycle.</p></div>
+          <div class="feature-card"><div class="feature-card__icon">&#128200;</div><h3>Our Winning Long-Term Value</h3><p>HDPE's 50+ year design life and minimal maintenance deliver total cost of ownership that outperforms steel or PVC over time.</p></div>
+          <div class="feature-card"><div class="feature-card__icon">&#127807;</div><h3>Bio-Immunity &amp; Sustainability</h3><p>100% resistant to biological growth, corrosion, and chemical attack. Fully recyclable with a significantly lower carbon footprint.</p></div>
+          <div class="feature-card"><div class="feature-card__icon">&#9989;</div><h3>Certified Quality Assurance</h3><p>Every batch is certified to ISO 4427, IS 4984, and BIS standards. Third-party verification available on request.</p></div>
+        </div>
+        <div class="features__cta">
+          <button class="btn btn--navy" onclick="openModal()">Know More</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="container faq__inner">
+        <div class="faq__left">
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq__right">
+          <div class="faq__list">
+            <div class="faq__item">
+              <button class="faq__question" aria-expanded="false">What diameter sizes are available in stock?<span class="faq__icon">+</span></button>
+              <div class="faq__answer"><p>We stock HDPE pipes from DN 20mm to DN 630mm across all standard SDR series. Custom sizes up to DN 1200mm are available on order with a 4&#8211;6 week lead time.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__question" aria-expanded="false">What certifications do your pipes carry?<span class="faq__icon">+</span></button>
+              <div class="faq__answer"><p>All our HDPE pipes are certified to ISO 4427, IS 4984, and carry BIS certification. They are also WRAS approved for potable water. Certification documents are provided with every delivery.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__question" aria-expanded="false">What is the minimum order quantity?<span class="faq__icon">+</span></button>
+              <div class="faq__answer"><p>Typically 100 metres for smaller diameters (up to DN 110mm) and 50 metres for larger sizes. We also offer project-based procurement with flexible scheduling for large infrastructure projects.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__question" aria-expanded="false">What applications are your pipes suited for?<span class="faq__icon">+</span></button>
+              <div class="faq__answer"><p>Water supply, irrigation, gas distribution, industrial fluid transport, sewerage, telecom ducting, mining slurry transport, and marine applications including aquaculture.</p></div>
+            </div>
+            <div class="faq__item faq__item--callback">
+              <button class="faq__question" aria-expanded="false">Want us to find the right pipeline solution?<span class="faq__icon">+</span></button>
+              <div class="faq__answer">
+                <p>Our technical team can analyse your project requirements and recommend the optimal pipe grade, diameter, and jointing method. Fill out a quick brief and we'll respond within 24 hours.</p>
+                <button class="btn btn--navy btn--sm faq__callback" onclick="openModal()">Request Callback</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="applications" id="products">
+      <div class="container">
+        <h2 class="section-title">Versatile Applications Across Industries</h2>
+        <p class="section-sub">From farmlands to factory floors, our pipes power the backbone of modern industrial and civic infrastructure.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-arrow carousel-arrow--left" id="carouselPrev" aria-label="Previous slide">&#8592;</button>
+        <div class="carousel-track-outer" id="carouselOuter">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-card" data-zoom="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop">
+              <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&h=320&fit=crop" alt="Agriculture irrigation" />
+              <div class="carousel-card__overlay"><h3>Agriculture &amp; Irrigation</h3><p>Reliable water delivery for drip and flood irrigation across large-scale farming operations.</p></div>
+            </div>
+            <div class="carousel-card" data-zoom="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&h=400&fit=crop">
+              <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=320&fit=crop" alt="Fishnet manufacturing" />
+              <div class="carousel-card__overlay"><h3>Fishnet Manufacturing</h3><p>High-performance solutions for packaging yarn, strapping materials, and reinforcement threads.</p></div>
+            </div>
+            <div class="carousel-card" data-zoom="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=400&fit=crop">
+              <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=320&fit=crop" alt="Municipal water supply" />
+              <div class="carousel-card__overlay"><h3>Municipal Water Supply</h3><p>Leak-free, pressure-rated pipeline networks for urban and peri-urban water distribution.</p></div>
+            </div>
+            <div class="carousel-card" data-zoom="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=320&fit=crop" alt="Mining operations" />
+              <div class="carousel-card__overlay"><h3>Mining &amp; Slurry Transport</h3><p>Abrasion-resistant pipes for high-wear slurry and tailings transport in mining operations.</p></div>
+            </div>
+            <div class="carousel-card" data-zoom="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&h=400&fit=crop">
+              <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=400&h=320&fit=crop" alt="Telecommunications ducting" />
+              <div class="carousel-card__overlay"><h3>Telecom Ducting</h3><p>Protective conduit for underground fibre-optic and cable networks across urban corridors.</p></div>
+            </div>
+            <div class="carousel-card" data-zoom="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&h=400&fit=crop">
+              <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&h=320&fit=crop" alt="Construction" />
+              <div class="carousel-card__overlay"><h3>Construction &amp; Drainage</h3><p>Structural drainage and dewatering systems for civil construction, highways, and real estate.</p></div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-arrow carousel-arrow--right" id="carouselNext" aria-label="Next slide">&#8594;</button>
+      </div>
+      <div class="zoom-preview" id="zoomPreview"><img src="" alt="Zoomed preview" id="zoomImg" /></div>
+    </section>
+
+    <section class="process">
+      <div class="container">
+        <h2 class="section-title">Advanced HDPE Pipe Manufacturing Process</h2>
+        <p class="section-sub">Every pipe we produce passes through a stringent multi-stage process to deliver consistent quality and dimensional accuracy.</p>
+        <div class="process__tabs" role="tablist">
+          <button class="process__tab active" role="tab" aria-selected="true"  data-tab="0">Budding</button>
+          <button class="process__tab"        role="tab" aria-selected="false" data-tab="1">Pressing</button>
+          <button class="process__tab"        role="tab" aria-selected="false" data-tab="2">Thermo</button>
+          <button class="process__tab"        role="tab" aria-selected="false" data-tab="3">TracBall</button>
+          <button class="process__tab"        role="tab" aria-selected="false" data-tab="4">Wiring</button>
+          <button class="process__tab"        role="tab" aria-selected="false" data-tab="5">Slicing</button>
+          <button class="process__tab"        role="tab" aria-selected="false" data-tab="6">Tumsing</button>
+        </div>
+        <div class="process__content">
+          <div class="process__text">
+            <h3 id="processTabTitle">High-Grade Raw Material Selection</h3>
+            <p id="processTabDesc">We source PE100 and PE80 grade virgin HDPE resin from certified global suppliers. Each batch undergoes incoming quality control including MFI testing, density verification, and carbon black content analysis before being approved for production.</p>
+            <ul class="process__bullets" id="processBullets">
+              <li>PE100 &amp; PE80 grade resin</li>
+              <li>Carbon black content: 2&#8211;2.5%</li>
+              <li>MFI range: 0.2&#8211;1.4 g/10 min</li>
+            </ul>
+          </div>
+          <div class="process__image">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&h=400&fit=crop" alt="Manufacturing process" id="processImg" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title">Trusted Performance. Proven Results.</h2>
+        <p class="section-sub">Hear from the project managers, contractors, and engineers who rely on our pipes every day.</p>
+        <div class="testimonials__grid">
+          <div class="testimonial-card">
+            <div class="testimonial-card__quote">&ldquo;</div>
+            <p>Mangalam pipes delivered exactly on spec &#8212; zero leakages after 18 months in service across our 40-km irrigation network.</p>
+            <div class="testimonial-card__author"><div class="author-avatar">RK</div><div><strong>Ranjit Kumar</strong><span>Project Manager, IWAI</span></div></div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-card__quote">&ldquo;</div>
+            <p>The technical team was responsive and helped us select the right SDR class for our pressure zone requirements.</p>
+            <div class="testimonial-card__author"><div class="author-avatar">SN</div><div><strong>Sunita Nair</strong><span>Civil Engineer, L&amp;T Infrastructure</span></div></div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-card__quote">&ldquo;</div>
+            <p>Delivery was on time, documentation was thorough, and the fusion joints passed all hydrostatic pressure tests at first attempt.</p>
+            <div class="testimonial-card__author"><div class="author-avatar">AM</div><div><strong>Arif Mohammed</strong><span>Procurement Head, Shapoorji</span></div></div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-card__quote">&ldquo;</div>
+            <p>The dimensional accuracy of each pipe helped our installation team complete the project 2 weeks ahead of schedule.</p>
+            <div class="testimonial-card__author"><div class="author-avatar">PV</div><div><strong>Priya Varma</strong><span>Director, AquaInfra Solutions</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio">
+      <div class="container">
+        <h2 class="section-title">Complete Piping Solutions Portfolio</h2>
+        <p class="section-sub">From pipe to fittings, we provide well-tested capabilities and deliver reliable piping solutions.</p>
+        <div class="portfolio__grid">
+          <div class="portfolio-card">
+            <div class="portfolio-card__img"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=240&fit=crop" alt="HDPE Fittings" /></div>
+            <div class="portfolio-card__body"><h3>HDPE Fittings &amp; Accessories</h3><p>Complete range of butt-fusion, electrofusion, and mechanical fittings including elbows, tees, reducers, flanges, and end caps.</p><a href="#" class="portfolio-card__link">Learn more &#8594;</a></div>
+          </div>
+          <div class="portfolio-card">
+            <div class="portfolio-card__img"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=240&fit=crop" alt="Professional Installation" /></div>
+            <div class="portfolio-card__body"><h3>Professional Installation Services</h3><p>Our certified field teams provide end-to-end services including trench laying, pipe fusion, pressure testing, and commissioning.</p><a href="#" class="portfolio-card__link">Learn more &#8594;</a></div>
+          </div>
+          <div class="portfolio-card">
+            <div class="portfolio-card__img"><img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=400&h=240&fit=crop" alt="PE-RT Heating Pipes" /></div>
+            <div class="portfolio-card__body"><h3>PE-RT Heating Pipes</h3><p>High-temperature resistant polyethylene pipes for underfloor heating, district heating networks, and industrial hot water circulation.</p><a href="#" class="portfolio-card__link">Learn more &#8594;</a></div>
+          </div>
+        </div>
+        <div class="portfolio__cta-row">
+          <p>Didn't find what you're looking for?</p>
+          <button class="btn btn--navy" onclick="openModal()">&#128222; Talk to an Expert</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="resources">
+      <div class="container">
+        <h2 class="section-title">Resources &amp; Downloads</h2>
+        <p class="section-sub">Access our technical library for specifications, installation guides, and compliance documents.</p>
+        <div class="resources__grid">
+          <div class="resources__col">
+            <a href="#" class="resource-item"><span class="resource-item__icon">&#128196;</span><div class="resource-item__info"><span class="resource-item__name">HDPE Pipe Technical Datasheet</span><span class="rMangaLamesource-item__meta">PDF &middot; 2.4 MB</span></div><span class="resource-item__dl">&#8595;</span></a>
+            <a href="#" class="resource-item"><span class="resource-item__icon">&#128196;</span><div class="resource-item__info"><span class="resource-item__name">Installation &amp; Jointing Guide</span><span class="resource-item__meta">PDF &middot; 5.1 MB</span></div><span class="resource-item__dl">&#8595;</span></a>
+            <a href="#" class="resource-item"><span class="resource-item__icon">&#128196;</span><div class="resource-item__info"><span class="resource-item__name">Pressure Rating &amp; SDR Table</span><span class="resource-item__meta">PDF &middot; 1.2 MB</span></div><span class="resource-item__dl">&#8595;</span></a>
+          </div>
+          <div class="resources__col">
+            <a href="#" class="resource-item"><span class="resource-item__icon">&#128196;</span><div class="resource-item__info"><span class="resource-item__name">ISO 4427 Compliance Certificate</span><span class="resource-item__meta">PDF &middot; 0.8 MB</span></div><span class="resource-item__dl">&#8595;</span></a>
+            <a href="#" class="resource-item"><span class="resource-item__icon">&#128196;</span><div class="resource-item__info"><span class="resource-item__name">BIS Product Certification</span><span class="resource-item__meta">PDF &middot; 0.6 MB</span></div><span class="resource-item__dl">&#8595;</span></a>
+            <a href="#" class="resource-item"><span class="resource-item__icon">&#128196;</span><div class="resource-item__info"><span class="resource-item__name">Application Case Studies (2024)</span><span class="resource-item__meta">PDF &middot; 8.3 MB</span></div><span class="resource-item__dl">&#8595;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="container cta-banner__inner">
+        <div class="cta-banner__left">
+          <h2>Ready to Transform Your<br>Textile Manufacturing?</h2>
+          <p>Talk to our pipeline specialists and get a detailed technical proposal tailored to your project within 48 hours.</p>
+          <div class="cta-banner__form">
+            <input type="email" placeholder="Enter your business email" class="cta-banner__input" />
+            <button class="btn btn--red" onclick="openModal()">Get Started</button>
+          </div>
+        </div>
+        <div class="cta-banner__right" aria-hidden="true">
+          <div class="cta-pipe-graphic">
+            <div class="pipe-ring"></div><div class="pipe-ring"></div><div class="pipe-ring"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="nav-logo nav-logo--white">
+          <div class="nav-logo__icon">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#fff" stroke-width="2"/><circle cx="14" cy="14" r="7" fill="#fff"/></svg>
+          </div>
+          <div class="nav-logo__text">
+            <span class="logo-brand">MangaLam</span>
+            <span class="logo-sub">HDPE <span class="logo-divider">|</span> PIPES</span>
+          </div>
+        </a>
+        <p>Premium HDPE Pipes &amp; Fittings for South India's Infrastructure</p>
+      </div>
+      <div class="footer__col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Company Overview</a></li>
+          <li><a href="#">Manufacturing Facility</a></li>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">HDPE Pipes</a></li>
+          <li><a href="#">HDPE Coils</a></li>
+          <li><a href="#">Fittings</a></li>
+          <li><a href="#">PE-RT Pipes</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Technical Datasheets</a></li>
+          <li><a href="#">Installation Guides</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+917003026616">+91 70030 26616</a></li>
+          <li><a href="mailto:sales@mangalamhdpe.com">sales@mangalamhdpe.com</a></li>
+          <li><a href="#">Mumbai, Maharashtra</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <span>&copy; 2024 Mangalam HDPE Pipes. All rights reserved.</span>
+        <span>Privacy Policy &middot; Terms of Use</span>
+      </div>
+    </div>
+  </footer><div class="nav-logo__text">
+          <span class="logo-brand">MangaLam</span>
+          <span class="logo-sub">HDPE <span class="logo-divider">|</span> PIPES</span>
+        </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

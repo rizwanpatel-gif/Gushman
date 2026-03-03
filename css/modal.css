@@ -1,0 +1,83 @@
+/* ── Shared overlay ─────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 520px;
+  margin: 20px;
+  transform: translateY(20px);
+  transition: transform var(--transition);
+  box-shadow: var(--shadow-lg);
+}
+.modal-overlay.active .modal { transform: translateY(0); }
+
+/* ── Modal internals ────────────────────────────────────────── */
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.modal__header h3 { font-size: 20px; font-weight: 700; }
+
+.modal__close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--gray-bg);
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition);
+}
+.modal__close:hover { background: var(--gray-light); }
+
+.modal__body        { display: flex; flex-direction: column; gap: 12px; }
+.modal__field-group { display: flex; flex-direction: column; gap: 6px; }
+.modal__label       { font-size: 14px; font-weight: 600; color: var(--text); }
+.modal__required    { color: var(--red); }
+.modal__optional    { color: var(--text-muted); font-weight: 400; font-size: 13px; }
+
+.modal__input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: var(--font-main);
+  outline: none;
+  transition: border-color var(--transition);
+  background: #fafafa;
+}
+.modal__input:focus { border-color: var(--navy); background: var(--white); }
+
+.modal__phone       { display: flex; gap: 8px; align-items: stretch; }
+.phone-prefix {
+  padding: 14px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  background: #fafafa;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 4px;
+  color: var(--text);
+  font-weight: 500;
+}
+.modal__input--phone { flex: 1; }
+.modal__footer       { padding-top: 8px; display: flex; justify-content: flex-end; }
